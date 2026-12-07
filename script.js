@@ -1,24 +1,45 @@
 const studentForm = document.getElementById("studentForm");
+const studentList = document.getElementById("studentList");
+
+let students = JSON.parse(localStorage.getItem("students")) || [];
+
+function displayStudents() {
+    studentList.innerHTML = "";
+
+    students.forEach(function(student) {
+        const row = document.createElement("tr");
+
+        row.innerHTML = `
+            <td>${student.name}</td>
+            <td>${student.rollNo}</td>
+            <td>${student.email}</td>
+            <td>${student.course}</td>
+        `;
+
+        studentList.appendChild(row);
+    });
+}
 
 studentForm.addEventListener("submit", function(event) {
     event.preventDefault();
 
-    const name = document.getElementById("name").value;
-    const rollNo = document.getElementById("rollNo").value;
-    const email = document.getElementById("email").value;
-    const course = document.getElementById("course").value;
-
     const student = {
-        name: name,
-        rollNo: rollNo,
-        email: email,
-        course: course
+        name: document.getElementById("name").value,
+        rollNo: document.getElementById("rollNo").value,
+        email: document.getElementById("email").value,
+        course: document.getElementById("course").value
     };
 
-    console.log("Student Added:", student);
+    students.push(student);
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    displayStudents();
 
     document.getElementById("message").textContent =
         "Student added successfully!";
 
     studentForm.reset();
 });
+
+displayStudents();
