@@ -1,0 +1,1 @@
+console.log("Student Management System is running successfully!");
