@@ -10,11 +10,16 @@ function displayStudents() {
         const row = document.createElement("tr");
 
         row.innerHTML = `
-            <td>${student.name}</td>
-            <td>${student.rollNo}</td>
-            <td>${student.email}</td>
-            <td>${student.course}</td>
-        `;
+    <td>${student.name}</td>
+    <td>${student.rollNo}</td>
+    <td>${student.email}</td>
+    <td>${student.course}</td>
+    <td>
+        <button onclick="deleteStudent('${student.rollNo}')">
+            Delete
+        </button>
+    </td>
+`;
 
         studentList.appendChild(row);
     });
@@ -43,3 +48,12 @@ studentForm.addEventListener("submit", function(event) {
 });
 
 displayStudents();
+function deleteStudent(rollNo) {
+    students = students.filter(function(student) {
+        return student.rollNo !== rollNo;
+    });
+
+    localStorage.setItem("students", JSON.stringify(students));
+
+    displayStudents();
+}
